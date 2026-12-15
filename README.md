@@ -5,8 +5,7 @@ Constructor (MTC): a staged pick-and-place, a wider grasp search, allowed hand
 contact, a task-level reachability map, and a trajectory executor that checks
 whether the arm actually arrived.
 
-Project write-up: **[Planning a Panda Robot's Bamboo Grasp with MoveIt 2](TODO-WEBSITE-URL/posts/post_12/)**
-<!-- TODO: replace TODO-WEBSITE-URL once the portfolio site is live. -->
+Project write-up: **[Planning a Panda Robot's Bamboo Grasp with MoveIt 2](https://andresgaona7.github.io/posts/post_12/)**
 
 This is a trimmed, runnable version of the grasping work for the panda robot.
 Everything runs in simulation on a **simplified robot model**. Like the
