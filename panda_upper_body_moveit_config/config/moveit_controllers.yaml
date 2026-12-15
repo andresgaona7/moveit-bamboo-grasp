@@ -1,0 +1,52 @@
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - rf_arm_controller
+    - lf_arm_controller
+    - rf_gripper_controller
+    - lf_gripper_controller
+    - head_controller
+
+  rf_arm_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - RF_J1
+      - RF_J2
+      - RF_J3
+      - RF_J4
+      - RF_J5
+      - RF_J6
+  lf_arm_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - LF_J1
+      - LF_J2
+      - LF_J3
+      - LF_J4
+      - LF_J5
+      - LF_J6
+  rf_gripper_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - RF_gripper_J2
+  lf_gripper_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - LF_gripper_J2
+  head_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - HD_J1
+      - HD_J2
+      - HD_J3

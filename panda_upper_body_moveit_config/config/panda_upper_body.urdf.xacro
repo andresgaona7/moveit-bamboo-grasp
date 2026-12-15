@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- Robot model plus mock ros2_control hardware, for planning and RViz demos. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda_upper_body">
+  <xacro:arg name="initial_positions_file" default="$(find panda_upper_body_moveit_config)/config/initial_positions.yaml"/>
+
+  <xacro:include filename="$(find panda_upper_body_description)/urdf/panda_upper_body.xacro"/>
+  <xacro:include filename="panda_upper_body.ros2_control.xacro"/>
+
+  <xacro:panda_upper_body_ros2_control name="MockSystem" initial_positions_file="$(arg initial_positions_file)"/>
+</robot>

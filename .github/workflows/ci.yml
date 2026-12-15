@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core:
+    name: grasp_core (no ROS)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S grasp_core -B build -DCMAKE_BUILD_TYPE=Release -DGRASP_CORE_WARNINGS_AS_ERRORS=ON
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+      - name: Run the fake-arm demo
+        run: ./build/fake_arm_demo
+
+  ros:
+    name: ROS 2 Jazzy build + headless reachability run
+    runs-on: ubuntu-24.04
+    container: ros:jazzy
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/moveit-bamboo-grasp
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths src --ignore-src -y --rosdistro jazzy
+          apt-get install -y --no-install-recommends liburdfdom-tools
+      - name: Build
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --event-handlers console_direct+ --cmake-args -DCMAKE_BUILD_TYPE=Release
+      - name: Unit tests
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon test --packages-select grasp_core --event-handlers console_direct+
+          colcon test-result --verbose
+      - name: Check the robot model
+        run: |
+          source install/setup.bash
+          xacro src/moveit-bamboo-grasp/panda_upper_body_moveit_config/config/panda_upper_body.urdf.xacro > /tmp/panda_upper_body.urdf
+          check_urdf /tmp/panda_upper_body.urdf
+      - name: Reachability map on a coarse 10 cm grid (no RViz, no move_group)
+        run: |
+          source install/setup.bash
+          timeout 1500 ros2 launch bamboo_grasp reachability.launch.py \
+            step:=0.10 output_csv:=$PWD/reachability_10cm.csv exit_when_done:=true
+          python3 src/moveit-bamboo-grasp/bamboo_grasp/scripts/plot_reachability.py --no-plot reachability_10cm.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reachability-10cm
+          path: reachability_10cm.csv
+          if-no-files-found: ignore

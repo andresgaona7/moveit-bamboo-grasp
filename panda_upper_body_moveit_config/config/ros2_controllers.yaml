@@ -1,0 +1,88 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    rf_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    lf_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    rf_gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    lf_gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    head_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+rf_arm_controller:
+  ros__parameters:
+    joints:
+      - RF_J1
+      - RF_J2
+      - RF_J3
+      - RF_J4
+      - RF_J5
+      - RF_J6
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+
+lf_arm_controller:
+  ros__parameters:
+    joints:
+      - LF_J1
+      - LF_J2
+      - LF_J3
+      - LF_J4
+      - LF_J5
+      - LF_J6
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+
+rf_gripper_controller:
+  ros__parameters:
+    joints:
+      - RF_gripper_J2
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+
+lf_gripper_controller:
+  ros__parameters:
+    joints:
+      - LF_gripper_J2
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+
+head_controller:
+  ros__parameters:
+    joints:
+      - HD_J1
+      - HD_J2
+      - HD_J3
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true

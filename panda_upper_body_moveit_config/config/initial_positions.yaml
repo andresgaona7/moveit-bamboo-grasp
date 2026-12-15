@@ -1,0 +1,19 @@
+# Start-up joint positions for the mock hardware: arms at home, grippers open.
+initial_positions:
+  RF_J1: 0.5
+  RF_J2: 0.0
+  RF_J3: 0.0
+  RF_J4: 1.0
+  RF_J5: 0.0
+  RF_J6: 0.0
+  RF_gripper_J2: 0.6
+  LF_J1: 0.5
+  LF_J2: 0.0
+  LF_J3: 0.0
+  LF_J4: 1.0
+  LF_J5: 0.0
+  LF_J6: 0.0
+  LF_gripper_J2: 0.6
+  HD_J1: 0.0
+  HD_J2: 0.0
+  HD_J3: 0.0

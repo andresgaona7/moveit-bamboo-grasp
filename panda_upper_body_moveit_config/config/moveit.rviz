@@ -1,0 +1,48 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: moveit_task_constructor_visualization/Motion Planning Tasks
+    Name: Motion Planning Tasks
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Reference Frame: world
+    - Class: moveit_rviz_plugin/PlanningScene
+      Name: PlanningScene
+      Enabled: true
+      Robot Description: robot_description
+      Planning Scene Topic: /monitored_planning_scene
+    - Class: moveit_task_constructor_visualization/Motion Planning Tasks
+      Name: Motion Planning Tasks
+      Enabled: true
+      Robot Description: robot_description
+      Task Solution Topic: /solution
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Reachability map
+      Enabled: true
+      Topic:
+        Value: /reachability_markers
+  Enabled: true
+  Global Options:
+    Fixed Frame: world
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.6
+      Focal Point:
+        X: 0.2
+        Y: 0.0
+        Z: 0.3
+      Pitch: 0.45
+      Yaw: 2.6
+Window Geometry:
+  Height: 900
+  Width: 1400

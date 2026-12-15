@@ -1,0 +1,192 @@
+<?xml version="1.0"?>
+<!--
+  Simplified upper body of the panda robot: torso, head and two 6-joint arms
+  with one-finger grippers. Built only from boxes and cylinders.
+
+  This is NOT the robot's real model. The real CAD, meshes and URDF were made
+  by the mechanical team and are not published. The joint names, joint count
+  and the arm structure (shoulder, elbow, wrist, flange, gripper) follow the
+  real robot so the MoveIt setup reads the same; link lengths, shapes and
+  limits are approximations chosen for this sample.
+
+  Frames: world at the base of the torso, x forward, y left, z up.
+  Each arm points forward (+x) at zero joint angles.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="panda_upper_body">
+
+  <xacro:property name="vel" value="3.0"/>
+  <xacro:property name="effort" value="6.0"/>
+
+  <material name="body_white"><color rgba="0.92 0.92 0.90 1"/></material>
+  <material name="body_black"><color rgba="0.15 0.15 0.15 1"/></material>
+  <material name="arm_red"><color rgba="0.75 0.20 0.20 1"/></material>
+  <material name="grip_grey"><color rgba="0.55 0.55 0.60 1"/></material>
+
+  <!-- A cylinder lying along +x, starting at x0 and length long. -->
+  <xacro:macro name="x_cylinder" params="x0 length radius material">
+    <visual>
+      <origin xyz="${x0 + length / 2} 0 0" rpy="0 ${pi / 2} 0"/>
+      <geometry><cylinder radius="${radius}" length="${length}"/></geometry>
+      <material name="${material}"/>
+    </visual>
+    <collision>
+      <origin xyz="${x0 + length / 2} 0 0" rpy="0 ${pi / 2} 0"/>
+      <geometry><cylinder radius="${radius}" length="${length}"/></geometry>
+    </collision>
+  </xacro:macro>
+
+  <xacro:macro name="rev" params="name parent child xyz axis lower upper">
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+      <axis xyz="${axis}"/>
+      <limit lower="${lower}" upper="${upper}" velocity="${vel}" effort="${effort}"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="fixed" params="name parent child xyz">
+    <joint name="${name}" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- ===== Torso ===== -->
+  <link name="world"/>
+  <link name="torso">
+    <visual>
+      <origin xyz="0 0 0.20"/>
+      <geometry><cylinder radius="0.08" length="0.40"/></geometry>
+      <material name="body_white"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.20"/>
+      <geometry><cylinder radius="0.08" length="0.40"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 0.03"/>
+      <geometry><box size="0.20 0.24 0.06"/></geometry>
+      <material name="body_black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.03"/>
+      <geometry><box size="0.20 0.24 0.06"/></geometry>
+    </collision>
+  </link>
+  <xacro:fixed name="world_to_torso" parent="world" child="torso" xyz="0 0 0"/>
+
+  <!-- ===== Head: yaw, pitch, roll ===== -->
+  <link name="HD_L1"/>
+  <link name="HD_L2"/>
+  <link name="HD_L3">
+    <visual>
+      <origin xyz="0 0 0.06"/>
+      <geometry><box size="0.12 0.14 0.11"/></geometry>
+      <material name="body_white"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.06"/>
+      <geometry><box size="0.12 0.14 0.11"/></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.065 0 0.05"/>
+      <geometry><box size="0.02 0.10 0.03"/></geometry>
+      <material name="body_black"/>
+    </visual>
+  </link>
+  <xacro:rev name="HD_J1" parent="torso" child="HD_L1" xyz="0 0 0.41" axis="0 0 1" lower="${-pi / 2}" upper="${pi / 2}"/>
+  <xacro:rev name="HD_J2" parent="HD_L1" child="HD_L2" xyz="0 0 0.02" axis="0 1 0" lower="${-pi / 2}" upper="2.1"/>
+  <xacro:rev name="HD_J3" parent="HD_L2" child="HD_L3" xyz="0 0 0" axis="1 0 0" lower="${-pi / 2}" upper="${pi / 2}"/>
+
+  <!-- ===== Arm: 6 revolute joints, flange, gripper, tool point =====
+       side = -1 for the right arm (RF), +1 for the left arm (LF). -->
+  <xacro:macro name="arm" params="prefix side">
+    <!-- Shoulder: pitch (J1), yaw (J2) -->
+    <link name="${prefix}_L1">
+      <visual>
+        <origin xyz="0.015 0 0"/>
+        <geometry><box size="0.05 0.05 0.05"/></geometry>
+        <material name="arm_red"/>
+      </visual>
+      <collision>
+        <origin xyz="0.015 0 0"/>
+        <geometry><box size="0.05 0.05 0.05"/></geometry>
+      </collision>
+    </link>
+    <link name="${prefix}_L2">
+      <xacro:x_cylinder x0="0.0" length="0.03" radius="0.025" material="arm_red"/>
+    </link>
+    <!-- Upper arm roll (J3) -->
+    <link name="${prefix}_L3">
+      <xacro:x_cylinder x0="0.0" length="0.08" radius="0.025" material="arm_red"/>
+    </link>
+    <!-- Elbow (J4) and forearm -->
+    <link name="${prefix}_L4">
+      <xacro:x_cylinder x0="0.0" length="0.10" radius="0.022" material="arm_red"/>
+    </link>
+    <!-- Wrist roll (J5), wrist pitch (J6) -->
+    <link name="${prefix}_L5">
+      <xacro:x_cylinder x0="0.0" length="0.03" radius="0.018" material="arm_red"/>
+    </link>
+    <link name="${prefix}_L6">
+      <xacro:x_cylinder x0="0.0" length="0.03" radius="0.018" material="arm_red"/>
+    </link>
+    <!-- Flange: the last arm link, which touches the bamboo during a grasp -->
+    <link name="${prefix}_L7">
+      <xacro:x_cylinder x0="-0.005" length="0.01" radius="0.02" material="arm_red"/>
+    </link>
+
+    <xacro:rev name="${prefix}_J1" parent="torso" child="${prefix}_L1" xyz="0 ${side * 0.11} 0.34" axis="0 1 0" lower="${-pi / 2}" upper="${pi / 2}"/>
+    <xacro:rev name="${prefix}_J2" parent="${prefix}_L1" child="${prefix}_L2" xyz="0.03 0 0" axis="0 0 1" lower="${-pi / 2}" upper="${pi / 2}"/>
+    <xacro:rev name="${prefix}_J3" parent="${prefix}_L2" child="${prefix}_L3" xyz="0.03 0 0" axis="1 0 0" lower="${-pi / 2}" upper="${pi / 2}"/>
+    <xacro:rev name="${prefix}_J4" parent="${prefix}_L3" child="${prefix}_L4" xyz="0.08 0 0" axis="0 1 0" lower="0" upper="2.8"/>
+    <xacro:rev name="${prefix}_J5" parent="${prefix}_L4" child="${prefix}_L5" xyz="0.10 0 0" axis="1 0 0" lower="${-pi / 2}" upper="${pi / 2}"/>
+    <xacro:rev name="${prefix}_J6" parent="${prefix}_L5" child="${prefix}_L6" xyz="0.03 0 0" axis="0 1 0" lower="${-pi / 2}" upper="${pi / 2}"/>
+    <xacro:fixed name="${prefix}_J7s" parent="${prefix}_L6" child="${prefix}_L7" xyz="0.03 0 0"/>
+
+    <!-- Gripper: palm with a fixed jaw, and one moving finger -->
+    <link name="${prefix}_gripper_L1">
+      <visual>
+        <origin xyz="0.015 0 0"/>
+        <geometry><box size="0.03 0.04 0.03"/></geometry>
+        <material name="grip_grey"/>
+      </visual>
+      <collision>
+        <origin xyz="0.015 0 0"/>
+        <geometry><box size="0.03 0.04 0.03"/></geometry>
+      </collision>
+      <visual>
+        <origin xyz="0.05 -0.015 0"/>
+        <geometry><box size="0.04 0.006 0.02"/></geometry>
+        <material name="grip_grey"/>
+      </visual>
+      <collision>
+        <origin xyz="0.05 -0.015 0"/>
+        <geometry><box size="0.04 0.006 0.02"/></geometry>
+      </collision>
+    </link>
+    <link name="${prefix}_gripper_L2">
+      <visual>
+        <origin xyz="0.02 0 0"/>
+        <geometry><box size="0.04 0.006 0.02"/></geometry>
+        <material name="grip_grey"/>
+      </visual>
+      <collision>
+        <origin xyz="0.02 0 0"/>
+        <geometry><box size="0.04 0.006 0.02"/></geometry>
+      </collision>
+    </link>
+    <link name="${prefix}_tcp"/>
+
+    <xacro:fixed name="${prefix}_gripper_J1" parent="${prefix}_L7" child="${prefix}_gripper_L1" xyz="0 0 0"/>
+    <!-- Finger: 0 = closed on a 24 mm bamboo, 0.6 = open -->
+    <xacro:rev name="${prefix}_gripper_J2" parent="${prefix}_gripper_L1" child="${prefix}_gripper_L2" xyz="0.03 0.015 0" axis="0 0 1" lower="0" upper="0.6"/>
+    <!-- Tool point: between the jaws, where the bamboo's axis should be -->
+    <xacro:fixed name="${prefix}_tcp_joint" parent="${prefix}_L7" child="${prefix}_tcp" xyz="0.05 0 0"/>
+  </xacro:macro>
+
+  <xacro:arm prefix="RF" side="-1"/>
+  <xacro:arm prefix="LF" side="1"/>
+</robot>

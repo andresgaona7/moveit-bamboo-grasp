@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>bamboo_grasp</name>
+  <version>0.1.0</version>
+  <description>Bamboo pick-and-place with the MoveIt Task Constructor (grasp search, allowed hand contact, attached object), a task-level reachability test, and a trajectory executor with arrival and timeout checks.</description>
+  <maintainer email="andresgaona7@users.noreply.github.com">Andres Gaona</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>grasp_core</depend>
+  <depend>rclcpp</depend>
+  <depend>moveit_core</depend>
+  <depend>moveit_ros_planning_interface</depend>
+  <depend>moveit_task_constructor_core</depend>
+  <depend>geometry_msgs</depend>
+  <depend>moveit_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>shape_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>eigen</depend>
+
+  <exec_depend>panda_upper_body_moveit_config</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

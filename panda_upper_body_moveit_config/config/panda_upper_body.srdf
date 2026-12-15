@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Semantic description for MoveIt: planning groups, named poses, end effectors
+     and the link pairs that never need collision checking. -->
+<robot name="panda_upper_body">
+  <group name="rf_arm_group">
+    <chain base_link="torso" tip_link="RF_tcp"/>
+  </group>
+  <group name="rf_gripper_group">
+    <link name="RF_gripper_L1"/>
+    <link name="RF_gripper_L2"/>
+  </group>
+  <group name="lf_arm_group">
+    <chain base_link="torso" tip_link="LF_tcp"/>
+  </group>
+  <group name="lf_gripper_group">
+    <link name="LF_gripper_L1"/>
+    <link name="LF_gripper_L2"/>
+  </group>
+  <group name="hd_group">
+    <chain base_link="torso" tip_link="HD_L3"/>
+  </group>
+
+  <group_state name="home" group="rf_arm_group">
+    <joint name="RF_J1" value="0.5"/>
+    <joint name="RF_J2" value="0.0"/>
+    <joint name="RF_J3" value="0.0"/>
+    <joint name="RF_J4" value="1.0"/>
+    <joint name="RF_J5" value="0.0"/>
+    <joint name="RF_J6" value="0.0"/>
+  </group_state>
+  <group_state name="open" group="rf_gripper_group">
+    <joint name="RF_gripper_J2" value="0.6"/>
+  </group_state>
+  <group_state name="close" group="rf_gripper_group">
+    <joint name="RF_gripper_J2" value="0.0"/>
+  </group_state>
+  <group_state name="home" group="lf_arm_group">
+    <joint name="LF_J1" value="0.5"/>
+    <joint name="LF_J2" value="0.0"/>
+    <joint name="LF_J3" value="0.0"/>
+    <joint name="LF_J4" value="1.0"/>
+    <joint name="LF_J5" value="0.0"/>
+    <joint name="LF_J6" value="0.0"/>
+  </group_state>
+  <group_state name="open" group="lf_gripper_group">
+    <joint name="LF_gripper_J2" value="0.6"/>
+  </group_state>
+  <group_state name="close" group="lf_gripper_group">
+    <joint name="LF_gripper_J2" value="0.0"/>
+  </group_state>
+
+  <end_effector name="rf_gripper_group" parent_link="RF_L7" group="rf_gripper_group" parent_group="rf_arm_group"/>
+  <end_effector name="lf_gripper_group" parent_link="LF_L7" group="lf_gripper_group" parent_group="lf_arm_group"/>
+
+  <!-- Adjacent links -->
+  <disable_collisions link1="torso" link2="RF_L1" reason="Adjacent"/>
+  <disable_collisions link1="RF_L1" link2="RF_L2" reason="Adjacent"/>
+  <disable_collisions link1="RF_L2" link2="RF_L3" reason="Adjacent"/>
+  <disable_collisions link1="RF_L3" link2="RF_L4" reason="Adjacent"/>
+  <disable_collisions link1="RF_L4" link2="RF_L5" reason="Adjacent"/>
+  <disable_collisions link1="RF_L5" link2="RF_L6" reason="Adjacent"/>
+  <disable_collisions link1="RF_L6" link2="RF_L7" reason="Adjacent"/>
+  <disable_collisions link1="RF_L7" link2="RF_gripper_L1" reason="Adjacent"/>
+  <disable_collisions link1="RF_gripper_L1" link2="RF_gripper_L2" reason="Adjacent"/>
+  <disable_collisions link1="RF_L5" link2="RF_L7" reason="Never"/>
+  <disable_collisions link1="RF_L5" link2="RF_gripper_L1" reason="Never"/>
+  <disable_collisions link1="RF_L5" link2="RF_gripper_L2" reason="Never"/>
+  <disable_collisions link1="RF_L6" link2="RF_gripper_L1" reason="Never"/>
+  <disable_collisions link1="RF_L6" link2="RF_gripper_L2" reason="Never"/>
+  <disable_collisions link1="RF_L7" link2="RF_gripper_L2" reason="Never"/>
+  <disable_collisions link1="RF_L1" link2="RF_L3" reason="Never"/>
+  <disable_collisions link1="RF_L2" link2="RF_L4" reason="Never"/>
+  <disable_collisions link1="RF_L3" link2="RF_L5" reason="Never"/>
+  <disable_collisions link1="RF_L1" link2="HD_L3" reason="Never"/>
+  <disable_collisions link1="RF_L2" link2="HD_L3" reason="Never"/>
+  <disable_collisions link1="torso" link2="LF_L1" reason="Adjacent"/>
+  <disable_collisions link1="LF_L1" link2="LF_L2" reason="Adjacent"/>
+  <disable_collisions link1="LF_L2" link2="LF_L3" reason="Adjacent"/>
+  <disable_collisions link1="LF_L3" link2="LF_L4" reason="Adjacent"/>
+  <disable_collisions link1="LF_L4" link2="LF_L5" reason="Adjacent"/>
+  <disable_collisions link1="LF_L5" link2="LF_L6" reason="Adjacent"/>
+  <disable_collisions link1="LF_L6" link2="LF_L7" reason="Adjacent"/>
+  <disable_collisions link1="LF_L7" link2="LF_gripper_L1" reason="Adjacent"/>
+  <disable_collisions link1="LF_gripper_L1" link2="LF_gripper_L2" reason="Adjacent"/>
+  <disable_collisions link1="LF_L5" link2="LF_L7" reason="Never"/>
+  <disable_collisions link1="LF_L5" link2="LF_gripper_L1" reason="Never"/>
+  <disable_collisions link1="LF_L5" link2="LF_gripper_L2" reason="Never"/>
+  <disable_collisions link1="LF_L6" link2="LF_gripper_L1" reason="Never"/>
+  <disable_collisions link1="LF_L6" link2="LF_gripper_L2" reason="Never"/>
+  <disable_collisions link1="LF_L7" link2="LF_gripper_L2" reason="Never"/>
+  <disable_collisions link1="LF_L1" link2="LF_L3" reason="Never"/>
+  <disable_collisions link1="LF_L2" link2="LF_L4" reason="Never"/>
+  <disable_collisions link1="LF_L3" link2="LF_L5" reason="Never"/>
+  <disable_collisions link1="LF_L1" link2="HD_L3" reason="Never"/>
+  <disable_collisions link1="LF_L2" link2="HD_L3" reason="Never"/>
+  <disable_collisions link1="torso" link2="HD_L3" reason="Adjacent"/>
+  <disable_collisions link1="RF_L1" link2="LF_L1" reason="Never"/>
+  <disable_collisions link1="RF_L2" link2="LF_L2" reason="Never"/>
+</robot>

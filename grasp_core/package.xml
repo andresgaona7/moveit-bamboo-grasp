@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>grasp_core</name>
+  <version>0.1.0</version>
+  <description>ROS-free core of the bamboo grasp pipeline: trajectory smoothing and speed limits, arrival and timeout checks, a fake arm, and the task-level reachability grid.</description>
+  <maintainer email="andresgaona7@users.noreply.github.com">Andres Gaona</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>cmake</buildtool_depend>
+
+  <export>
+    <build_type>cmake</build_type>
+  </export>
+</package>

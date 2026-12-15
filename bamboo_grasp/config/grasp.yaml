@@ -1,0 +1,22 @@
+# Settings shared by pick_place_node and reachability_node.
+/**:
+  ros__parameters:
+    arm_group: rf_arm_group
+    hand_group: rf_gripper_group
+    hand_frame: RF_tcp
+    world_frame: world
+    # The gripper and the last arm links touch the bamboo by design.
+    contact_links: [RF_gripper_L1, RF_gripper_L2, RF_L7, RF_L6]
+
+    bamboo_radius: 0.012
+    bamboo_length: 0.20
+
+    # Grasp search: angles around the bamboo, IK solutions per grasp pose,
+    # near-duplicate threshold (rad), and the flipped-palm alternative.
+    grasp_angles: 32
+    max_ik_solutions: 32
+    min_ik_solution_distance: 0.1
+    try_flipped_palm: true
+
+    place_offset: [0.0, 0.10, 0.0]
+    connect_timeout: 5.0
